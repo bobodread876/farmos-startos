@@ -15,7 +15,7 @@ export const manifest = setupManifest({
     farmos: {
       source: {
         dockerTag:
-          'farmos/farmos:4.0.13@sha256:e8541195ec7387223962861569e6696939722bfa2c287bc6d28038ae52a6f955',
+          'farmos/farmos:4.1.0@sha256:99b7cb4aacc6f2171cffb58c9b9f92b5b896a5948b82938473913a72dbe55d45',
       },
       arch: ['x86_64', 'aarch64'],
     },
