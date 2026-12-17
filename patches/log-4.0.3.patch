@@ -1,0 +1,26 @@
+Runtime fixes in Drupal Log 4.0.3, backported onto the 4.0.2 bundled with farmOS.
+https://git.drupalcode.org/project/log/-/compare/4.0.2...4.0.3
+Remove once the pinned farmOS image includes Log 4.0.3 or newer.
+
+diff --git a/src/LogTypeListBuilder.php b/src/LogTypeListBuilder.php
+index 4fdc42e..ecede76 100644
+--- a/src/LogTypeListBuilder.php
++++ b/src/LogTypeListBuilder.php
+@@ -6,0 +7 @@ namespace Drupal\log;
++use Drupal\Core\Cache\CacheableMetadata;
+@@ -38 +39 @@ class LogTypeListBuilder extends ConfigEntityListBuilder {
+-  public function getDefaultOperations(EntityInterface $entity) {
++  public function getDefaultOperations(EntityInterface $entity, ?CacheableMetadata $cacheability = NULL) {
+diff --git a/src/Plugin/Action/LogStateChangeBase.php b/src/Plugin/Action/LogStateChangeBase.php
+index 8e1cef2..cc3a581 100644
+--- a/src/Plugin/Action/LogStateChangeBase.php
++++ b/src/Plugin/Action/LogStateChangeBase.php
+@@ -97,7 +97 @@ abstract class LogStateChangeBase extends EntityActionBase {
+-        $this->t(
+-          'The state transition from %original_state to %target_state is not allowed.',
+-          [
+-            '%original' => $state_item->getOriginalLabel(),
+-            '%target_state' => $target_state->getLabel(),
+-          ],
+-        ),
++        'The state transition from ' . $state_item->getId() . ' to ' . $target_state->getId() . ' is not allowed.',

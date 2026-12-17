@@ -21,7 +21,7 @@ This guide covers the StartOS package. The [upstream farmOS project](https://git
 
 ## Image and Container Runtime
 
-The upstream farmOS image runs Apache, Drupal and Drush. PostgreSQL 17 runs in a separate subcontainer. A short-lived setup container prepares the volume roots. The installer, database updates and Apache run as www-data. A second daemon in the web subcontainer runs Drush cron daily. The manifest pins both upstream multi-architecture images by digest.
+The upstream farmOS image runs Apache, Drupal and Drush. PostgreSQL runs in a separate subcontainer. A short-lived setup container prepares the volume roots. The installer, database updates and Apache run as www-data. A second daemon in the web subcontainer runs Drush cron daily. The Dockerfile pins the upstream farmOS image and applies the Drupal Log compatibility fixes for viewing completed records and listing log types. The build checks both files against the upstream hashes. The manifest pins the PostgreSQL image by digest.
 
 ## Volume and Data Layout
 
