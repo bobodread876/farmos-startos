@@ -14,7 +14,8 @@ export const manifest = setupManifest({
   images: {
     farmos: {
       source: {
-        dockerBuild: { workdir: '.' },
+        dockerTag:
+          'farmos/farmos:4.1.1@sha256:98b50b7194f21262442e7ac39a945e93361cb3853168ee405a999e4c3698b1fc',
       },
       arch: ['x86_64', 'aarch64'],
     },
